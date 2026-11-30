@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="270" viewBox="0 0 680 270" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<rect width="680" height="270" fill="#ffffff"/>
+<text x="340" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#2C2C2A">같은 회로 × 3 (보드 1대 = 모듈 1개 = COB 1줄)</text>
+<rect x="40" y="60" width="120" height="100" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="90" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#444441">레오나르도</text>
+<text x="152" y="99" text-anchor="end" font-size="12" fill="#444441">9</text>
+<text x="152" y="129" text-anchor="end" font-size="12" fill="#444441">GND</text>
+<rect x="230" y="60" width="150" height="100" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="305" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#3C3489">LR7843 모듈</text>
+<text x="240" y="99" font-size="12" fill="#3C3489">PWM</text>
+<text x="240" y="129" font-size="12" fill="#3C3489">GND</text>
+<text x="372" y="89" text-anchor="end" font-size="12" fill="#3C3489">+</text>
+<text x="372" y="114" text-anchor="end" font-size="12" fill="#3C3489">LOAD</text>
+<text x="372" y="139" text-anchor="end" font-size="12" fill="#3C3489">−</text>
+<rect x="470" y="75" width="90" height="45" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="515" y="102" text-anchor="middle" font-size="14" font-weight="bold" fill="#633806">COB 5m</text>
+<rect x="590" y="100" width="60" height="55" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="620" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#444441">SMPS</text>
+<text x="620" y="142" text-anchor="middle" font-size="12" fill="#5F5E5A">12V</text>
+<g fill="none" stroke-width="2">
+<path d="M160 95H230" stroke="#1D9E75"/>
+<path d="M160 125H230" stroke="#888780"/>
+<path d="M380 85H470M420 85V68H610V100" stroke="#E24B4A"/>
+<path d="M380 110H470" stroke="#2C2C2A"/>
+<path d="M380 135H590" stroke="#888780" stroke-dasharray="6 4"/>
+</g>
+<circle cx="420" cy="85" r="3.5" fill="#E24B4A"/>
+<rect x="40" y="170" width="120" height="30" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="100" y="190" text-anchor="middle" font-size="12" fill="#444441">USB → PC</text>
+<line x1="40" y1="235" x2="64" y2="235" stroke="#1D9E75" stroke-width="2"/><text x="70" y="239" font-size="12" fill="#444441">신호</text>
+<line x1="120" y1="235" x2="144" y2="235" stroke="#888780" stroke-width="2"/><text x="150" y="239" font-size="12" fill="#444441">보드 GND</text>
+<line x1="230" y1="235" x2="254" y2="235" stroke="#E24B4A" stroke-width="2"/><text x="260" y="239" font-size="12" fill="#444441">12V + (COB 빨강)</text>
+<line x1="380" y1="235" x2="404" y2="235" stroke="#2C2C2A" stroke-width="2"/><text x="410" y="239" font-size="12" fill="#444441">LOAD (COB 검정)</text>
+<line x1="530" y1="235" x2="554" y2="235" stroke="#888780" stroke-width="2" stroke-dasharray="6 4"/><text x="560" y="239" font-size="12" fill="#444441">SMPS −</text>
+</svg>
