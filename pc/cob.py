@@ -22,14 +22,14 @@ import serial
 from serial.tools import list_ports
 
 BAUD = 115200
-ARDUINO_VIDS = {0x2341, 0x2A03, 0x1B4F}   # 아두이노 정품·호환 레오나르도
+ARDUINO_VIDS = {0x2341, 0x2A03, 0x1B4F, 0x1A86}   # 아두이노 정품·호환 레오나르도, CH340 우노
 
 
 def arduino_ports():
     out = []
     for p in list_ports.comports():
         desc = f"{p.description} {p.manufacturer or ''}".lower()
-        if p.vid in ARDUINO_VIDS or 'leonardo' in desc or 'arduino' in desc:
+        if p.vid in ARDUINO_VIDS or 'leonardo' in desc or 'arduino' in desc or 'ch340' in desc:
             out.append(p.device)
     return out
 
@@ -39,6 +39,15 @@ def ask(ser, line):
     ser.reset_input_buffer()
     ser.write((line + '\n').encode())
     return ser.readline().decode(errors='replace').strip()
+
+
+def wait_ready(ser, tries=8):
+    """'?' 를 답이 올 때까지 보냄. 우노는 포트를 열면 다시 켜져서 1~2초 걸림"""
+    for _ in range(tries):
+        info = parse(ask(ser, '?'))
+        if 'id' in info:
+            return info
+    return {}
 
 
 def parse(reply):
@@ -64,7 +73,7 @@ class CobBoards:
             except serial.SerialException:
                 continue
             time.sleep(0.1)
-            info = parse(ask(ser, '?'))
+            info = wait_ready(ser)
             bid = info.get('id')
             if bid:
                 self.boards[bid] = ser
@@ -101,6 +110,7 @@ def main(argv):
     elif argv[0] == 'setid' and len(argv) == 3:
         with serial.Serial(argv[1], BAUD, timeout=0.5) as ser:
             time.sleep(0.1)
+            wait_ready(ser)
             print(ask(ser, f'id {int(argv[2])}'))
     elif len(argv) == 2:
         cob = CobBoards()
