@@ -1,0 +1,4 @@
+pyserial
+requests>=2.32,<3
+grpcio
+google-cloud-firestore==2.34.1

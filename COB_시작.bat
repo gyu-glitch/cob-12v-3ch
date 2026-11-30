@@ -9,10 +9,10 @@ for /f "delims=" %%p in ('python -c "import sys,os;print(os.path.dirname(sys.exe
 if not defined PYW goto nopython
 if not exist "%PYW%" goto nopython
 
-rem ---- pyserial 없으면 설치 ----
-python -c "import serial" 2>nul || (
-  echo pyserial 설치 중...
-  python -m pip install pyserial || goto fail
+rem ---- 필요한 패키지 없으면 설치 (보드: pyserial, 서버: requests grpcio google-cloud-firestore) ----
+python -c "import serial, requests, grpc, google.cloud.firestore_v1" 2>nul || (
+  echo 필요한 파이썬 패키지 설치 중...
+  python -m pip install -r "%~dp0pc\requirements.txt" || goto fail
 )
 
 rem ---- 윈도우 로그인 때 자동실행 등록 (현재 사용자) ----
@@ -21,7 +21,7 @@ echo 자동실행 등록 완료: 다음 로그인부터 브릿지가 저절로 �
 
 rem ---- 디스플레이 고르고 브릿지 시작 ----
 start "" "%PYW%" "%~dp0pc\bridge.py"
-echo 디스플레이 선택 창이 뜹니다. 이 창은 3초 뒤 닫힙니다.
+echo 디스플레이 선택 창, 이어서 서버 로그인 창이 뜹니다. 이 창은 3초 뒤 닫힙니다.
 timeout /t 3 >nul
 exit /b 0
 
