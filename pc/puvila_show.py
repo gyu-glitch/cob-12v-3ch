@@ -3,7 +3,7 @@
 영상은 화면 3개(왼쪽·가운데·오른쪽). 푸빌라(흰곰)가 있는 화면의 COB 를 켠다.
   - 시작: 모두 꺼짐
   - 가운데 화면에 폼포가 나오면(15.3초) 가운데 줄이 서서히 밝아짐
-  - 푸빌라가 다른 화면으로 옮겨 가면: 떠난 줄은 꺼지고, 도착한 줄이 깜빡깜빡 두 번 → 최대 밝기 유지
+  - 푸빌라가 다른 화면으로 옮겨 가면: 떠난 줄은 꺼지고, 도착한 줄이 서서히 두 번 깜빡(약 3초) → 최대 밝기 유지
   - 영상 끝에 모두 꺼짐
 
 python puvila_show.py              보드로 한 번 틀기 (지금 바로 시작)
@@ -42,9 +42,10 @@ STAYS = [
     ('C', 80.25, VIDEO_LEN),
 ]
 
-BLINK_ON = 0.2         # 깜빡일 때 켜짐 시간
-BLINK_OFF = 0.2        # 깜빡일 때 꺼짐 시간
-BLINKS = 2             # 깜빡 횟수, 그다음 최대 밝기 유지
+BLINKS = 2             # 서서히 깜빡이는 횟수 (밝아졌다 어두워지기 = 1번)
+BLINK_TIME = 3.0       # 깜빡임 전체 시간 (2번이면 1번에 1.5초: 0.75초 밝아지고 0.75초 어두워짐)
+BLINK_LOW = 0          # 깜빡일 때 어두워지는 바닥 밝기 %
+HOLD_FADE = 0.75       # 깜빡임 뒤 최대 밝기까지 올라가는 시간, 그다음 유지
 LEAVE_FADE = 0.5       # 푸빌라가 떠난 줄이 꺼지는 시간
 END_FADE = 1.0         # 영상 끝에 꺼지는 시간
 TICK = 0.025           # 값 보내는 간격 (서서히 바뀔 때)
@@ -60,11 +61,12 @@ def build_cues():
             cues.append((POMPO_AT, b, MAX, POMPO_FADE))
         else:
             t = arrive
+            half = BLINK_TIME / BLINKS / 2
             for _ in range(BLINKS):
-                cues.append((t, b, MAX, 0))
-                cues.append((t + BLINK_ON, b, 0, 0))
-                t += BLINK_ON + BLINK_OFF
-            cues.append((t, b, MAX, 0))
+                cues.append((t, b, MAX, half))             # 서서히 밝아짐
+                cues.append((t + half, b, BLINK_LOW, half))  # 서서히 어두워짐
+                t += 2 * half
+            cues.append((t, b, MAX, HOLD_FADE))            # 최대로 올라가 유지
         if leave < VIDEO_LEN:
             cues.append((leave, b, 0, LEAVE_FADE))
         else:
