@@ -26,6 +26,15 @@ COB 3줄의 밝기를 PC에서 줄마다 원하는 때에 바꿉니다.
 
 ## 보드 준비 (처음 한 번)
 
+명령 하나로 올리기와 번호 저장을 같이 할 수 있습니다. Arduino IDE 2와 `pip install pyserial`이 필요합니다.
+
+```
+python pc/flash.py            꽂힌 레오나르도 보기
+python pc/flash.py COM7 1     COM7 보드에 올리고 1번으로 저장, 확인까지
+```
+
+보드를 한 대씩 꽂아 가며 1, 2, 3으로 하시면 헷갈리지 않습니다. IDE로 직접 하실 때는 아래 순서대로 합니다.
+
 1. Arduino IDE에서 `cob_pwm/cob_pwm.ino`를 엽니다. 보드는 **Arduino Leonardo**를 고르고 3대 모두에 올립니다.
 2. 보드마다 번호를 저장합니다. 번호는 전원을 꺼도 남습니다. 다음 둘 중 하나로 하면 됩니다.
    - 시리얼 모니터(115200, 줄 끝 "새 줄")에서 `id 1` 입력
@@ -98,6 +107,7 @@ cob.close()
 
 ```
 cob_pwm/cob_pwm.ino   레오나르도 펌웨어 (3대 같은 파일)
+pc/flash.py           펌웨어 올리기 + 보드 번호 저장
 pc/cob.py             보드 찾기·밝기 보내기
 pc/cue_example.py     3줄 시간표 예제
 wiring.svg            배선 그림
